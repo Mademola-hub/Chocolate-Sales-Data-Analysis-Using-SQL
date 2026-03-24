@@ -78,14 +78,36 @@ This structure improves query performance and simplifies analysis.
 ## 📊 Analysis Performed
 
 ### Sales Performance
-- Total revenue and quantity sold
+- Total revenue,quantity sold and Average order value
   ```sql
   select sum(revenue) as [Total revenue],sum ( quantity) as [Total Quantity],avg (revenue) as AvgOrderValue
   from [Master Sales Table];
   ```
-  
-- Average order value  
-- Yearly and monthly trends  
+  <img width="1100" height="301" alt="Screenshot 2026-03-24 143836" src="https://github.com/user-attachments/assets/125cbb9e-6024-4b88-9a14-59cb1592a395" />
+
+**Total revenue (25,486,128.86): This is the total gross income generated from all sales recorded in the database.**
+**Total Quantity (2,999,589): This is the total count of individual units or items sold across all transactions.**
+**AvgOrderValue (25.486128): This is the average amount of money spent per individual order.**
+
+- Yearly and monthly trends
+
+  ```sql
+  select year(order_date) as Year , sum(revenue) as Revenue
+  from [Master Sales Table]
+  group by  year(order_date)
+  order by Revenue desc ;
+  ```
+```sql
+--- 3: Monthly Sales Trend ---
+select MONTH(order_date) as [Month Number], Datename(month, order_date) as Month, 
+sum(revenue) as Revenue
+from [Master Sales Table]
+group by MONTH(order_date),Datename(month, order_date)
+order by MONTH(order_date);
+  ```
+  <img width="1111" height="455" alt="Screenshot 2026-03-24 150631" src="https://github.com/user-attachments/assets/60d69f93-9a2b-4f11-8ef0-5ede8ff517a2" />
+  **The yearly figures show a very steady business with almost no deviation between 2023 and 2024, indicating a mature and predictable market. On the monthly side, revenue is fairly balanced but shows clear peaks in January, August, and December. The most notable dip happens in February, which is the only month where revenue falls below the 2 million threshold, while most other months maintain a strong and level performance.**
+
 
 ### Product Analysis
 - Top and bottom-performing products  
